@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scientific Calculator</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      /* Unique gradient background */
+      background: linear-gradient(135deg, #f9c5d1, #fbc2eb, #a6c1ee);
+      font-family: Arial, sans-serif;
+    }
+
+    .calculator {
+      background: #fff;
+      padding: 20px;
+      border-radius: 20px;
+      border: 5px solid #e11584; /* Rani Pink Border */
+      box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .title {
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #e11584; /* Rani Pink Title */
+    }
+
+    .display {
+      background: #f1f1f1;
+      height: 60px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      text-align: right;
+      padding: 15px;
+      font-size: 24px;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(5, 70px);
+      grid-gap: 12px;
+      justify-content: center;
+    }
+
+    .btn {
+      background: #e11584; /* Rani Pink */
+      color: white;
+      border: none;
+      border-radius: 50%; /* Circle buttons */
+      width: 60px;
+      height: 60px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      transition: background 0.2s ease, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn:hover {
+      background: #b80f6a;
+      transform: scale(1.05);
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="title">Scientific Calculator</div>
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button class="btn" onclick="clearEntry()">CE</button>
+      <button class="btn" onclick="factorial()">x!</button>
+      <button class="btn" onclick="appendValue('(')">(</button>
+      <button class="btn" onclick="appendValue(')')">)</button>
+      <button class="btn" onclick="clearAll()">AC</button>
+
+      <button class="btn" onclick="appendValue('sin(')">sin</button>
+      <button class="btn" onclick="appendValue('π')">π</button>
+      <button class="btn" onclick="appendValue('7')">7</button>
+      <button class="btn" onclick="appendValue('8')">8</button>
+      <button class="btn" onclick="appendValue('9')">9</button>
+
+      <button class="btn" onclick="appendValue('cos(')">cos</button>
+      <button class="btn" onclick="appendValue('log(')">log</button>
+      <button class="btn" onclick="appendValue('4')">4</button>
+      <button class="btn" onclick="appendValue('5')">5</button>
+      <button class="btn" onclick="appendValue('6')">6</button>
+
+      <button class="btn" onclick="appendValue('tan(')">tan</button>
+      <button class="btn" onclick="appendValue('√(')">√</button>
+      <button class="btn" onclick="appendValue('1')">1</button>
+      <button class="btn" onclick="appendValue('2')">2</button>
+      <button class="btn" onclick="appendValue('3')">3</button>
+
+      <button class="btn" onclick="appendValue('e')">e</button>
+      <button class="btn" onclick="appendValue('^')">xʸ</button>
+      <button class="btn" onclick="appendValue('0')">0</button>
+      <button class="btn" onclick="appendValue('.')">.</button>
+      <button class="btn" onclick="calculate()">=</button>
+
+      <button class="btn" onclick="appendValue('+')">+</button>
+      <button class="btn" onclick="appendValue('-')">-</button>
+      <button class="btn" onclick="appendValue('*')">*</button>
+      <button class="btn" onclick="appendValue('/')">/</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById("display");
+
+    function appendValue(value) {
+      if (display.innerText === "0") {
+        display.innerText = value;
+      } else {
+        display.innerText += value;
+      }
+    }
+
+    function clearAll() {
+      display.innerText = "0";
+    }
+
+    function clearEntry() {
+      display.innerText = display.innerText.slice(0, -1) || "0";
+    }
+
+    function factorial() {
+      let num = parseInt(display.innerText);
+      if (isNaN(num)) return;
+      let fact = 1;
+      for (let i = 1; i <= num; i++) {
+        fact *= i;
+      }
+      display.innerText = fact;
+    }
+
+    function calculate() {
+      try {
+        let expression = display.innerText
+          .replace(/π/g, "Math.PI")
+          .replace(/√/g, "Math.sqrt")
+          .replace(/sin/g, "Math.sin")
+          .replace(/cos/g, "Math.cos")
+          .replace(/tan/g, "Math.tan")
+          .replace(/log/g, "Math.log10")
+          .replace(/e/g, "Math.E")
+          .replace(/\^/g, "**");
+
+        display.innerText = eval(expression);
+      } catch {
+        display.innerText = "Error";
+      }
+    }
+  </script>
+</body>
+</html>
